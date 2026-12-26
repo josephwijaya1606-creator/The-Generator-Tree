@@ -608,6 +608,21 @@ addLayer("p", {
                 }
             },
         },
+        36: {
+        requirementDescription: "<h3><span>NaN Prestiges</span></h3>",
+        effectDescription: "<i>Acetometafin or whatever you call it...</i>",
+        done() { return player.p.points.eq("NaN") },
+        style() {
+                if (hasMilestone(this.layer, this.id)) {
+                    return {
+                        'background-color': '#540808',
+                        'color': '#ffffff',
+                        'box-shadow': '0px 0px 15px #ff0000',
+                        'border-color': '#ff0000'
+                    }
+                }
+            },
+        },
     },
     //hotkeys:[{key:"p",description:"P: Reset for points (universe 1)",onPress(){if (canReset(this.layer))doReset(this.layer);}}],
     branches:[''],
