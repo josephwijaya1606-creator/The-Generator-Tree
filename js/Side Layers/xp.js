@@ -21,7 +21,7 @@ addLayer("xp", {
     baseResource: "money", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 5.4321, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         if (hasUpgrade('xp', 11)) mult = mult.mul(2.5)
@@ -46,7 +46,7 @@ addLayer("xp", {
     },
     effect() {
         let power = new Decimal(0.02)
-        if (hasMilestone('xp', 2)) power = new Decimal(0.03)
+        if (hasMilestone('xp', 2)) power = new Decimal(1)
         return player[this.layer].points.add(1).pow(power)
     },
     effectDescription() {
