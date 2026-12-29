@@ -18,7 +18,7 @@ addLayer("mas", {
         quantumDiceTimer: 0,
         quantumDiceLastRoll: 0,
         quantumDiceEffect: new Decimal(1),
-        timeFlux: new Decimal(0),
+        timeFlux: new Decimal(1e10),
         timeSpeed: new Decimal(1),
     }},
     color: "#ffd700",
