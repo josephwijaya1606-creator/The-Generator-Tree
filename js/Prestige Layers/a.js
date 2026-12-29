@@ -72,7 +72,7 @@ addLayer("a", {
         0: {
             requirementDescription: "<h3><span>Ascension I</span></h3>",
             effectDescription: "<i>Welcome back! Here is what you get:<br>1. Keep most QoL such as buy max prestiges.<br>2. Generator upgrades are automatic now.<br>3. ^2 money, but ^1e303 if above 1.79e308 prestiges.<br>How's that sound?</i>",
-            done() { return player.a.points.gte(1) },
+            done() { return player.a.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id)) {
                     return {
@@ -87,7 +87,7 @@ addLayer("a", {
         1: {
             requirementDescription: "<h3><span>Ascension II</span></h3>",
             effectDescription: "<i>Welcome back! Unlock Exquisite Generators.</i>",
-            done() { return player.a.points.gte(2) },
+            done() { return player.a.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id)) {
                     return {
@@ -102,7 +102,7 @@ addLayer("a", {
         2: {
             requirementDescription: "<h3><span>Ascension III</span></h3>",
             effectDescription: "<i>Exquisite Generator expansion (really?)</i>",
-            done() { return player.a.points.gte(3) },
+            done() { return player.a.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id)) {
                     return {
@@ -117,7 +117,7 @@ addLayer("a", {
         3: {
             requirementDescription: "<h3><span>Ascension IV</span></h3>",
             effectDescription: "<i>How endless is endless numbers? Let's find out!<br>^0 money, however unlock the next generator.</i>",
-            done() { return player.a.points.gte(4) },
+            done() { return player.a.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id)) {
                     return {
@@ -132,7 +132,7 @@ addLayer("a", {
         4: {
             requirementDescription: "<h3><span>Ascension V</span></h3>",
             effectDescription: "<i>Unlock Quaternary. Oh, god.</i>",
-            done() { return player.a.points.gte(5) },
+            done() { return player.a.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id)) {
                     return {
@@ -147,7 +147,7 @@ addLayer("a", {
         5: {
             requirementDescription: "<h3><span>Ascension VI</span></h3>",
             effectDescription: "<i>Unlock Supreme Generators. Also, ^0 money again. :)</i>",
-            done() { return player.a.points.gte(6) },
+            done() { return player.a.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id)) {
                     return {
@@ -162,7 +162,7 @@ addLayer("a", {
         6: {
             requirementDescription: "<h3><span>Ascension VII</span></h3>",
             effectDescription: "<i>The absolute limit. Remove the second ^0. </i>",
-            done() { return player.a.points.gte(7) },
+            done() { return player.a.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id)) {
                     return {
