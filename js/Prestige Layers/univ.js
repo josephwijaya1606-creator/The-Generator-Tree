@@ -164,7 +164,7 @@ addLayer("univ", {
         1: {
             requirementDescription: "<h3><span>The Stable? Universe (u1)</span></h3>",
             effectDescription: "<i>A universe of stability, where inflation doesn't exist. Or does it?</i><br>Nerf: You no longer have Supreme/Perfect generators, and money gain is set to 0.<br>Buff: Unlock 'The Stable? Planet' Challenge.",
-            done() { return player.univ.points.gte(1) },
+            done() { return player.univ.points.gte(0) },
             style() {
                 if (hasMilestone(this.layer, this.id) && player[this.layer].points.floor().eq(1)) {
                     return {
@@ -482,15 +482,15 @@ addLayer("univ", {
             rewardDescription() {
                 let completions = player[this.layer].challenges[this.id] || 0
                 if (completions == 0) return "Nothing... yet.<br>Next: Increase base money gain to 1 and unlock 'The Stable? Galaxy' challenge."
-                if (completions == 1) return "Increase base money gain to 1 and unlock 'The Stable? Galaxy' challenge.<br>Next: Increase base money gain to 1, unlock 'The Stable? Galaxy' challenge, and multiply money gain by 10."
-                if (completions == 2) return "Increase base money gain to 1, unlock 'The Stable? Galaxy' challenge, and multiply money gain by 10.<br>Next: You'd break the multiverse if you could!"
+                if (completions == 0) return "Increase base money gain to 1 and unlock 'The Stable? Galaxy' challenge.<br>Next: Increase base money gain to 1, unlock 'The Stable? Galaxy' challenge, and multiply money gain by 10."
+                if (completions == 0) return "Increase base money gain to 1, unlock 'The Stable? Galaxy' challenge, and multiply money gain by 10.<br>Next: You'd break the multiverse if you could!"
                 return "Increase base money gain to 1, unlock 'The Stable? Galaxy' challenge, multiply money gain by 10 and ^12 the money cap in Black Hole.<br>Next: ..."
             },
             canComplete() { 
                 let completions = player[this.layer].challenges[this.id] || 0
-                if (completions == 0) return player.points.gte(11)
-                if (completions == 1) return player.points.gte(10.5)
-                return player.points.gte(10.25)
+                if (completions == 0) return player.points.gte(10)
+                if (completions == 1) return player.points.gte(10)
+                return player.points.gte(10)
             },
             unlocked() { return hasMilestone("univ", 1) && !hasMilestone("univ", 2) },
             style() {
@@ -516,13 +516,13 @@ addLayer("univ", {
             },
             completionLimit: 1,
             challengeDescription: "Money doubles every second. You also don't have Absurd Generators.",
-            goalDescription: "1e100 money",
+            goalDescription: "1e10 money",
             rewardDescription() {
                 let completions = player[this.layer].challenges[this.id] || 0
                 if (completions == 0) return "Nothing yet...<br>Next: Unlock Absurd Generators, and 'The Stable? Universe Corruption' challenge."
                 return "Unlock Absurd Generators, and 'The Stable? Universe Corruption' challenge.<br>Next: You maxed this challenge!"
             },
-            canComplete() { return player.points.gte("1e100") },
+            canComplete() { return player.points.gte("1e10") },
             unlocked() { return hasChallenge("univ", 11) && !hasMilestone("univ", 2)},
             style() {
                 if (hasChallenge(this.layer, this.id)) {
@@ -556,10 +556,10 @@ addLayer("univ", {
             rewardDescription() {
                 let completions = player[this.layer].challenges[this.id] || 0
                 if (completions == 0) return "Nothing yet...<br>Next: ^1.025 money."
-                if (completions == 1) return "Money gain ^1.025.<br>Next: ^1.05 money."
-                if (completions == 2) return "Money gain ^1.05.<br>Next: ^1.1 money."
-                if (completions == 3) return "Money gain ^1.1.<br>Next: ^1.2 money."
-                if (completions == 4) return "Money gain ^1.2.<br>Next: Money gain ^1.2 and ???."
+                if (completions == 0) return "Money gain ^1.025.<br>Next: ^1.05 money."
+                if (completions == 0) return "Money gain ^1.05.<br>Next: ^1.1 money."
+                if (completions == 0) return "Money gain ^1.1.<br>Next: ^1.2 money."
+                if (completions == 0) return "Money gain ^1.2.<br>Next: Money gain ^1.2 and ???."
                 return "Money gain ^1.2 and remove the 2nd nerf of Universe 1.<br>Next: Maxed. The singularity is neverending."
             },
             completionLimit: 5,
@@ -680,16 +680,16 @@ addLayer("univ", {
             rewardDescription() {
                 let completions = player[this.layer].challenges[this.id] || 0
                 if (completions == 0) return "Nothing yet...<br>Next: [1 completion] Unlock two new absurd upgrades."
-                if (completions < 3) return "[1 completion] Unlock two new absurd upgrades.<br>Next: [3 completions] Unlock four new absurd upgrades."
-                if (completions < 5) return "[3 completions] Unlock four new absurd upgrades.<br>Next: [5 completions] Unlock six new absurd upgrades."
-                if (completions < 8) return "[5 completions] Unlock six new absurd upgrades.<br>Next: [8 completions] Unlock seven new absurd upgrades."
-                if (completions < 10) return "[8 completions] Unlock seven new absurd upgrades.<br>Next: [10 completions] Unlock ten new absurd upgrades."
-                if (completions < 16) return "[10 completions] Unlock ten new absurd upgrades.<br>Next: [16 completions] Unlock twelve new absurd upgrades."
-                if (completions < 26) return "[16 completions] Unlock twelve new absurd upgrades.<br>Next: [26 completions] Unlock fourteen new absurd upgrades."
-                if (completions < 29) return "[26 completions] Unlock fourteen new absurd upgrades.<br>Next: [29 completions] Unlock fifteen new absurd upgrades."
-                if (completions < 31) return "[29 completions] Unlock fifteen new absurd upgrades.<br>Next: [31 completions] Unlock fifteen new absurd upgrades, and unlock one Stable? challenge."
-                if (completions < 33) return "[31 completions] Unlock fifteen new absurd upgrades, and unlock one Stable? challenge.<br>Next: [33 completions] Unlock fifteen new absurd upgrades, and unlock two Stable? challenges."
-                if (completions < 35) return "[33 completions] Unlock fifteen new absurd upgrades, and unlock two Stable? challenges.<br>Next: [35 completions] Unlock fifteen new absurd upgrades, unlock two Stable? challenges, and ???."
+                if (completions < 0) return "[1 completion] Unlock two new absurd upgrades.<br>Next: [3 completions] Unlock four new absurd upgrades."
+                if (completions < 0) return "[3 completions] Unlock four new absurd upgrades.<br>Next: [5 completions] Unlock six new absurd upgrades."
+                if (completions < 0) return "[5 completions] Unlock six new absurd upgrades.<br>Next: [8 completions] Unlock seven new absurd upgrades."
+                if (completions < 0) return "[8 completions] Unlock seven new absurd upgrades.<br>Next: [10 completions] Unlock ten new absurd upgrades."
+                if (completions < 0) return "[10 completions] Unlock ten new absurd upgrades.<br>Next: [16 completions] Unlock twelve new absurd upgrades."
+                if (completions < 0) return "[16 completions] Unlock twelve new absurd upgrades.<br>Next: [26 completions] Unlock fourteen new absurd upgrades."
+                if (completions < 0) return "[26 completions] Unlock fourteen new absurd upgrades.<br>Next: [29 completions] Unlock fifteen new absurd upgrades."
+                if (completions < 0) return "[29 completions] Unlock fifteen new absurd upgrades.<br>Next: [31 completions] Unlock fifteen new absurd upgrades, and unlock one Stable? challenge."
+                if (completions < 0) return "[31 completions] Unlock fifteen new absurd upgrades, and unlock one Stable? challenge.<br>Next: [33 completions] Unlock fifteen new absurd upgrades, and unlock two Stable? challenges."
+                if (completions < 0) return "[33 completions] Unlock fifteen new absurd upgrades, and unlock two Stable? challenges.<br>Next: [35 completions] Unlock fifteen new absurd upgrades, unlock two Stable? challenges, and ???."
                 return "[35 completions] Unlock fifteen new absurd upgrades, unlock two Stable? challenges, and makes the 5th completion of Corruption challenge possible.<br>Next: You maxed this challenge!"
             },
             unlocked() { return hasUpgrade('abs', 12) && !hasMilestone("univ", 2)},
